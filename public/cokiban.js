@@ -1,4 +1,6 @@
 document.addEventListener('alpine:init', () => {
+    let lastFocus = null;
+
     // eslint-disable-next-line no-undef
     Alpine.prefix('data-x-');
 
@@ -161,6 +163,23 @@ document.addEventListener('alpine:init', () => {
         showOverview() {
             return !this.store.details;
         },
+        getDialog() {
+            if (this.store.showHint) return document.querySelector('#cokiban .cokiban__hint');
+            if (this.store.showBanner) return document.querySelector('#cokiban .cokiban__banner');
+            return null;
+        },
+        focusDialog(tries = 30) {
+            requestAnimationFrame(() => {
+                const dialog = this.getDialog();
+                if (dialog) {
+                    dialog.tabIndex = -1;
+                    dialog.focus();
+                }
+                if ((!dialog || document.activeElement !== dialog) && tries > 0 && (this.store.showBanner || this.store.showHint)) {
+                    this.focusDialog(tries - 1);
+                }
+            });
+        },
         bindCokiban: {
             'data-x-bind:class'() {
                 return { 'cokiban--show-banner': this.store.showBanner, 'cokiban--show-hint': this.store.showHint };
@@ -189,6 +208,35 @@ document.addEventListener('alpine:init', () => {
                     this.store.openBanner();
                 }
             },
+            'data-x-effect'() {
+                if (this.store.showBanner || this.store.showHint) {
+                    if (!lastFocus) lastFocus = document.activeElement;
+                    this.focusDialog();
+                } else if (lastFocus) {
+                    if (lastFocus.isConnected) lastFocus.focus();
+                    lastFocus = null;
+                }
+            },
+            'data-x-on:keydown.tab.window'(event) {
+                const dialog = this.getDialog();
+                if (!dialog) return;
+                const items = [...dialog.querySelectorAll('a[href], button, input:not([disabled])')].filter((item) => item.getClientRects().length);
+                if (!items.length) return;
+                const first = items[0];
+                const last = items[items.length - 1];
+                const active = document.activeElement;
+                const outside = !dialog.contains(active);
+                if (event.shiftKey && (outside || active === first || active === dialog)) {
+                    event.preventDefault();
+                    last.focus();
+                } else if (!event.shiftKey && (outside || active === last)) {
+                    event.preventDefault();
+                    first.focus();
+                }
+            },
+            'data-x-on:keydown.escape.window'() {
+                if (this.store.showHint) this.store.closeHint();
+            },
         },
         bindBanner: {
             'data-x-if'() {
@@ -203,6 +251,7 @@ document.addEventListener('alpine:init', () => {
         bindDetailsButton: {
             'data-x-on:click.prevent'() {
                 this.store.details = true;
+                this.focusDialog();
             },
             'data-x-show'() {
                 return !this.store.details;
@@ -211,6 +260,7 @@ document.addEventListener('alpine:init', () => {
         bindBackButton: {
             'data-x-on:click.prevent'() {
                 this.store.details = false;
+                this.focusDialog();
             },
             'data-x-show'() {
                 return this.store.details;
@@ -267,6 +317,9 @@ document.addEventListener('alpine:init', () => {
         },
         bind: {
             'data-x-on:click.prevent'() {
+                this.store.openBanner();
+            },
+            'data-x-on:keydown.space.prevent'() {
                 this.store.openBanner();
             },
         },

@@ -2,14 +2,14 @@
     <div id="cokiban" data-x-data="cokibanBanner" data-x-bind="bindCokiban" data-cokiban-config="{{ cokiban.config }}" data-cokiban-cookies="{{ cokiban.cookies }}" data-cokiban-label-switch-true="{{ cokiban.translation.banner.switch_true }}" data-cokiban-label-switch-false="{{ cokiban.translation.banner.switch_false }}">
         <template data-x-bind="bindBanner">
             {% block banner %}
-                <div class="cokiban__wrapper cokiban__banner">
+                <div class="cokiban__wrapper cokiban__banner" role="dialog" aria-modal="true" aria-labelledby="cokibanBannerTitle" tabindex="-1">
                     <div class="cokiban__container">
                         <div class="cokiban__header">
                             {% block banner_header %}
                                 <svg class="cokiban__header__icon" height="32" width="32" aria-hidden="true">
                                     <use xlink:href="#icon-cokiban-header"></use>
                                 </svg>
-                                <div class="cokiban__header__title">
+                                <div class="cokiban__header__title" id="cokibanBannerTitle">
                                     <span data-x-show="showOverview">{{ cokiban.translation.banner.main_headline }}</span>
                                     <span data-x-show="showDetails">{{ cokiban.translation.banner.details_headline }}</span>
                                 </div>
@@ -106,14 +106,14 @@
         </template>
         <template data-x-bind="bindHint">
             {% block hint %}
-                <div class="cokiban__wrapper cokiban__hint">
+                <div class="cokiban__wrapper cokiban__hint" role="dialog" aria-modal="true" aria-labelledby="cokibanHintTitle" aria-describedby="cokibanHintText" tabindex="-1">
                     <div class="cokiban__container">
                         <div class="cokiban__header">
                             {% block hint_header %}
                                 <svg class="cokiban__header__icon" height="32" width="32" aria-hidden="true">
                                     <use xlink:href="#icon-cokiban-header"></use>
                                 </svg>
-                                <div class="cokiban__header__title">
+                                <div class="cokiban__header__title" id="cokibanHintTitle">
                                     <span data-x-show="showOverview">{{ cokiban.translation.banner.main_headline }}</span>
                                     <span data-x-show="showDetails">{{ cokiban.translation.banner.details_headline }}</span>
                                 </div>
@@ -122,7 +122,7 @@
                         </div>
                         <div class="cokiban__body">
                             {% block hint_body %}
-                                <p class="cokiban__body__text" data-x-bind="bindHintText"></p>
+                                <p class="cokiban__body__text" id="cokibanHintText" data-x-bind="bindHintText"></p>
                             {% endblock %}
                         </div>
                         <div class="cokiban__buttons">

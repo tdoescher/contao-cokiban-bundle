@@ -1,12 +1,12 @@
 <div id="cokiban" data-x-data="cokibanBanner" data-x-bind="bindCokiban" data-cokiban-config="<?php echo $this->config; ?>" data-cokiban-cookies="<?php echo $this->cookies; ?>" data-cokiban-label-switch-true="<?php echo $this->translation['banner']['switch_true']; ?>" data-cokiban-label-switch-false="<?php echo $this->translation['banner']['switch_false']; ?>">
     <template data-x-bind="bindBanner">
-        <div class="cokiban__wrapper cokiban__banner">
+        <div class="cokiban__wrapper cokiban__banner" role="dialog" aria-modal="true" aria-labelledby="cokibanBannerTitle" tabindex="-1">
             <div class="cokiban__container">
                 <div class="cokiban__header">
                     <svg class="cokiban__header__icon" height="32" width="32" aria-hidden="true">
                         <use xlink:href="#icon-cokiban-header"></use>
                     </svg>
-                    <div class="cokiban__header__title">
+                    <div class="cokiban__header__title" id="cokibanBannerTitle">
                         <span data-x-show="showOverview"><?php echo $this->translation['banner']['main_headline']; ?></span>
                         <span data-x-show="showDetails"><?php echo $this->translation['banner']['details_headline']; ?></span>
                     </div>
@@ -92,25 +92,24 @@
                         <button class="cokiban__button cokiban__button--link" title="<?php echo $this->translation['banner']['details_link_title']; ?>" data-x-bind="bindDetailsButton"><?php echo $this->translation['banner']['details_link_text']; ?></button>
                     <?php endif; ?>
                 </div>
-                </div>
             </div>
         </div>
     </template>
     <template data-x-bind="bindHint">
-        <div class="cokiban__wrapper cokiban__hint">
+        <div class="cokiban__wrapper cokiban__hint" role="dialog" aria-modal="true" aria-labelledby="cokibanHintTitle" aria-describedby="cokibanHintText" tabindex="-1">
             <div class="cokiban__container">
                 <div class="cokiban__header">
                     <svg class="cokiban__header__icon" height="32" width="32" aria-hidden="true">
                         <use xlink:href="#icon-cokiban-header"></use>
                     </svg>
-                    <div class="cokiban__header__title">
+                    <div class="cokiban__header__title" id="cokibanHintTitle">
                         <span data-x-show="showOverview"><?php echo $this->translation['banner']['main_headline']; ?></span>
                         <span data-x-show="showDetails"><?php echo $this->translation['banner']['details_headline']; ?></span>
                     </div>
                     <button class="cokiban__header__back cokiban__button cokiban__button--link" title="<?php echo $this->translation['banner']['details_back_link_title']; ?>" data-x-bind="bindBackButton"><?php echo $this->translation['banner']['details_back_link_text']; ?></button>
                 </div>
                 <div class="cokiban__body">
-                    <p class="cokiban__body__text" data-x-bind="bindHintText"></p>
+                    <p class="cokiban__body__text" id="cokibanHintText" data-x-bind="bindHintText"></p>
                 </div>
                 <div class="cokiban__buttons">
                     <button class="cokiban__button cokiban__button--small" title="<?php echo $this->translation['banner']['close_button_title']; ?>" data-x-bind="bindCloseHint"><?php echo $this->translation['banner']['close_button_text']; ?></button>

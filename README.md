@@ -149,13 +149,13 @@ cokiban:
 Um einen Link zu erzeugen der das Cookiebanner öffnet gibt es zwei Inserttags:
 
 ```
-{{cokiban::button}} -> <a href="#" class="button" title="Cookiebanner öffnen">Zeige Cookiebanner!</a>
-{{cokiban}}         -> <a href="#" title="Cookiebanner öffnen">Zeige Cookiebanner!</a>
+{{cokiban::button}} -> <a href="#" role="button" aria-haspopup="dialog" class="button" title="Cookiebanner öffnen">Zeige Cookiebanner!</a>
+{{cokiban}}         -> <a href="#" role="button" aria-haspopup="dialog" title="Cookiebanner öffnen">Zeige Cookiebanner!</a>
 ```
 und:
 
 ```
-{{cokiban_open::cssClass}} -> <a href="#" class="cssClass" title="Cookiebanner öffnen">
-{{cokiban_open}}           -> <a href="#" title="Cookiebanner öffnen">
+{{cokiban_open::cssClass}} -> <a href="#" role="button" aria-haspopup="dialog" class="cssClass" title="Cookiebanner öffnen">
+{{cokiban_open}}           -> <a href="#" role="button" aria-haspopup="dialog" title="Cookiebanner öffnen">
 {{cokiban_close}}          -> </a>
 ```

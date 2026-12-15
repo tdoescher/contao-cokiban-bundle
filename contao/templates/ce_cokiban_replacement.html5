@@ -4,7 +4,7 @@
 
     <div class="replacement">
         <?php if($this->replacementBackground): ?>
-            <img class="background_container" src="<?php echo $this->replacementBackground; ?>" alt="Background">
+            <img class="background_container" src="<?php echo $this->replacementBackground; ?>" alt="">
         <?php endif; ?>
 
         <div class="text_container">
