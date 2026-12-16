@@ -1,4 +1,4 @@
-#cokiban { position: fixed; inset: 0; z-index: 999999; color: var(--cokiban-font); font-family: var(--cokiban-font-family), sans-serif; font-size: 16px; font-weight: 400; letter-spacing: initial; line-height: 1.5; background: rgba(#000, 0.5); opacity: 0; visibility: hidden; transition: 0.2s ease all;
+#cokiban { all: initial; display: block; box-sizing: border-box; position: fixed; inset: 0; z-index: 999999; color: var(--cokiban-font); font-family: var(--cokiban-font-family, system-ui), sans-serif; line-height: 1.5; background: rgba(#000, 0.5); opacity: 0; visibility: hidden; transition: 0.2s ease all;
   --cokiban-max-width: 600px;
   --cokiban-background: hsl(0, 0%, 100%);
   --cokiban-border: hsl(0, 0%, 85%);
@@ -6,7 +6,6 @@
   --cokiban-cookie: hsl(0, 0%, 95%);
   --cokiban-font: hsl(0, 0%, 20%);
   --cokiban-font-hover: hsl(0, 0%, 40%);
-  --cokiban-font-family: system-ui, sans-serif;
   --cokiban-button: hsl(0, 0%, 90%);
   --cokiban-button-hover: hsl(0, 0%, 80%);
   --cokiban-button-font: hsl(0, 0%, 20%);
@@ -17,8 +16,12 @@
   --cokiban-focus: hsl(0, 0%, 20%);
   --cokiban-switch: hsl(0, 0%, 50%);
 
+  :where(:not(svg, svg *)),
+  :where(*)::before,
+  :where(*)::after { all: revert; box-sizing: border-box; }
+  button { font-size: inherit; line-height: inherit; letter-spacing: inherit; }
   p { margin: 0; }
-  a { color: var(--cokiban-font); font-family: inherit; font-weight: 400; font-style: normal; text-decoration: underline; }
+  a { color: var(--cokiban-font); }
   a:is(:focus, :hover) { color: var(--cokiban-font-hover); text-decoration: none; }
   :is(a, button):focus-visible,
   .cokiban__checkbox input:focus-visible + label,
@@ -31,7 +34,7 @@
   .cokiban__header { display: flex; align-items: center;
     &__icon { margin-inline-end: 0.75em; fill: var(--cokiban-icon-color); }
     &__title { font-size: 1.4em; font-weight: 600; text-transform: uppercase; }
-    &__back { margin: 0 0 0 auto !important; }
+    &__back { margin: 0 0 0 auto; }
   }
   .cokiban__body { margin-block: 0.75em;
     &__title { margin-block-end: 0.5em; }
@@ -67,12 +70,10 @@
   .cokiban__buttons { display: flex; gap: 0.5em;
     > * { flex: 2; }
   }
-  .cokiban__button { display: inline-block; width: auto; padding: 0.75em 0.25em; color: var(--cokiban-button-font); font-family: inherit; font-weight: 400; font-style: normal; text-transform: none; text-decoration: none; cursor: pointer; background: var(--cokiban-button); border: 0; border-radius: calc(var(--cokiban-border-radius) * 0.5); appearance: none; transition: 0.2s ease all;
+  .cokiban__button { padding: 0.75em 0.25em; color: var(--cokiban-button-font); font-family: inherit; cursor: pointer; background: var(--cokiban-button); border: 0; border-radius: calc(var(--cokiban-border-radius) * 0.5); appearance: none; transition: 0.2s ease all;
     &:is(:focus, :hover) { background: var(--cokiban-button-hover); }
-    &::before,
-    &::after { content: none; }
-    &--link { padding: 0; color: var(--cokiban-font); text-decoration: underline; cursor: pointer; background: transparent; border: 0; appearance: none; }
-    &--link:is(:focus, :hover) { text-decoration: none; background: transparent; border: 0; }
+    &--link { padding: 0; color: var(--cokiban-font); text-decoration: underline; background: transparent; }
+    &--link:is(:focus, :hover) { text-decoration: none; background: transparent; }
     &--accept { color: var(--cokiban-button-accept-font); background: var(--cokiban-button-accept); }
     &--accept:is(:focus, :hover) { color: var(--cokiban-button-accept-font); background: var(--cokiban-button-accept-hover); }
     &--small { flex: 1; }
