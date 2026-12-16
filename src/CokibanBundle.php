@@ -11,12 +11,21 @@
 
 namespace tdoescher\CokibanBundle;
 
-use Symfony\Component\HttpKernel\Bundle\Bundle;
+use Symfony\Component\Config\Definition\Configurator\DefinitionConfigurator;
+use Symfony\Component\DependencyInjection\ContainerBuilder;
+use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
+use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
 
-class CokibanBundle extends Bundle
+class CokibanBundle extends AbstractBundle
 {
-    public function getPath(): string
+    public function configure(DefinitionConfigurator $definition): void
     {
-        return dirname(__DIR__);
+        $definition->import('../config/definition.php');
+    }
+
+    public function loadExtension(array $config, ContainerConfigurator $container, ContainerBuilder $builder): void
+    {
+        $container->import('../config/services.yaml');
+        $container->parameters()->set('cokiban', $config);
     }
 }

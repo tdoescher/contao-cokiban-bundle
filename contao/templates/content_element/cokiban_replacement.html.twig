@@ -5,13 +5,13 @@
 {% block content %}
     <div class="content-cokiban-replacement__replacement">
         {% if background %}
-            <img class="content-cokiban-replacement__background" src="{{ background }}" alt="">
+            <img class="content-cokiban-replacement__background" src="{{ asset(background) }}" alt="">
         {% endif %}
 
         <div class="content-cokiban-replacement__text">
             <div class="rte">
-                <p>{{ button|insert_tag|raw }}</p>
-                <p>{{ text|insert_tag|raw }}</p>
+                <p>{{ button|cokiban_html }}</p>
+                <p>{{ text|cokiban_html }}</p>
             </div>
         </div>
     </div>

@@ -2,6 +2,14 @@
 
 Dieses Modul erzeugt ein Cookie-Banner, das rein über die **config.yaml** von Contao konfiguriert und eingebunden wird.
 
+## Voraussetzungen
+
+- Contao 5.7 oder 6
+- PHP 8.3 oder höher
+- Ein modernes Seitenlayout (**page/layout.html.twig**)
+
+Für ältere Contao-Versionen, klassische Layouts und `.html5`-Templates gibt es Version 3. Hinweise zur Umstellung stehen in der [UPGRADE.md](UPGRADE.md).
+
 ## Twig-Support
 
 Das Bundle enthält eine angepasste Version des Templates **content\_element/\_base.html.twig**, sie wird automatisch geladen:
@@ -19,19 +27,36 @@ Das Bundle enthält eine angepasste Version des Templates **content\_element/\_b
 
 Templates, die **content\_element/\_base.html.twig** nicht verwenden, können manuell mit ``{{ cokiban_wrapper_open() }}`` und ``{{ cokiban_wrapper_close() }}`` umschlossen werden. ``{{ cokiban_replacement() }}`` gibt den Platzhalter aus, der ohne Zustimmung angezeigt wird.
 
-Die Funktionen lesen den Namen des Templates aus der Variable `template`. Wird ein Template per `include` eingebunden, muss sie mitgegeben werden. Der Wert muss dem Eintrag unter `groups` entsprechen:
+Bei Inhaltselementen wird der Name des Templates automatisch erkannt. Bei allen anderen Templates gibt man ihn an, er muss dem Eintrag unter `groups` entsprechen:
+
+```twig
+{{ cokiban_wrapper_open('analytics/google') }}
+    <script async src="..."></script>
+{{ cokiban_wrapper_close('analytics/google') }}
+```
+
+Alternativ kann der Name beim Einbinden mitgegeben werden:
 
 ```twig
 {% include('analytics/google.html.twig') with { template: 'analytics/google' } %}
 ```
 
+In eigenen Templates ersetzt der Filter `cokiban_html` Inserttags und erhält dabei das HTML. Der Contao-Filter `insert_tag` entfernt ab Contao 6 zum Beispiel Links.
+
 ## Scripte & Styles
 
-Cokiban erfordert Alpine.js (<https://alpinejs.dev>). Dafür kann man zum Beispiel das Bundle <https://github.com/tdoescher/contao-alpine-bundle> verwenden. Das Script von Cokiban muss **vor** Alpine.js geladen werden.
+Cokiban benötigt keine weiteren Bibliotheken.
 
-**Contao 5 mit klassischem Layout:** Das JavaScript-Template **js\_cokiban** aktivieren, es bindet JavaScript und Stylesheet ein.
+Das Banner lässt sich per JavaScript über `window.Cokiban` steuern:
 
-**Contao 6 und moderne Layouts:** `.html5`-Templates wie **js\_cokiban** stehen hier nicht zur Verfügung. JavaScript und Stylesheet werden im eigenen Template **page/layout.html.twig** eingebunden:
+```js
+window.Cokiban.openBanner();
+window.Cokiban.accept('mediaYoutube');
+```
+
+Lädt ein Theme selbst Alpine.js, steht dieselbe Schnittstelle auch über `Alpine.store('cokiban')` bereit. Dafür muss das Script von Cokiban **vor** Alpine.js geladen werden.
+
+JavaScript und Stylesheet werden im eigenen Template **page/layout.html.twig** eingebunden:
 
 ```twig
 {% extends "@Contao/page/layout.html.twig" %}
@@ -129,7 +154,7 @@ Banner und Hinweis sind als Dialog ausgezeichnet und vollständig per Tastatur b
 
 ## Content-Security-Policy
 
-Das Stylesheet kommt ohne eingebettete `data:`-Bilder aus. Das normale Alpine.js benötigt `'unsafe-eval'` in `script-src`, mit dem CSP-Build (`@alpinejs/csp`) ist das nicht nötig.
+Das Stylesheet kommt ohne eingebettete `data:`-Bilder aus. Das Script benötigt kein `'unsafe-eval'` in `script-src`.
 
 ## Konfiguration
 

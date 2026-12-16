@@ -23,8 +23,7 @@ class Plugin implements BundlePluginInterface
     {
         return [
             BundleConfig::create(CokibanBundle::class)
-                ->setLoadAfter([ContaoCoreBundle::class])
-                ->setReplace(['cokiban']),
+                ->setLoadAfter([ContaoCoreBundle::class]),
         ];
     }
 }

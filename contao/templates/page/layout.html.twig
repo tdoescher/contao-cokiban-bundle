@@ -1,8 +1,10 @@
 {% extends "@Contao/page/layout.html.twig" %}
 
 {% block body %}
-    {% if cokiban is defined %}
-        {% include cokiban.template %}
+    {% set cokiban = cokiban_config() %}
+
+    {% if cokiban %}
+        {% include cokiban.template with { cokiban } only %}
     {% endif %}
 
     {{ parent() }}

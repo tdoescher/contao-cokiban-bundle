@@ -3,6 +3,8 @@ services:
     autoconfigure: true
     autowire: true
 
-  tdoescher\CokibanBundle\Service\CokibanContext: ~
-  tdoescher\CokibanBundle\Twig\AppExtension:
-    tags: [ twig.extension ]
+  tdoescher\CokibanBundle\:
+    resource: '../src/'
+    exclude:
+      - '../src/ContaoManager/'
+      - '../src/CokibanBundle.php'

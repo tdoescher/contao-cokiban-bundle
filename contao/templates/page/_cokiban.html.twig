@@ -1,6 +1,6 @@
 {% block cokiban %}
-    <div id="cokiban" data-x-data="cokibanBanner" data-x-bind="bindCokiban" data-cokiban-config="{{ cokiban.config }}" data-cokiban-cookies="{{ cokiban.cookies }}" data-cokiban-label-switch-true="{{ cokiban.translation.banner.switch_true }}" data-cokiban-label-switch-false="{{ cokiban.translation.banner.switch_false }}">
-        <template data-x-bind="bindBanner">
+    <div id="cokiban" data-cokiban-data="cokibanBanner" data-cokiban-bind="bindCokiban" data-cokiban-config="{{ [cokiban.id, cokiban.version, cokiban.days, cokiban.active ? 1 : 0, cokiban.google_consent_mode ? 1 : 0]|join(',') }}" data-cokiban-cookies="{{ cokiban.cookies|join(',') }}" data-cokiban-label-switch-true="{{ cokiban.translation.banner.switch_true }}" data-cokiban-label-switch-false="{{ cokiban.translation.banner.switch_false }}">
+        <template data-cokiban-bind="bindBanner">
             {% block banner %}
                 <div class="cokiban__wrapper cokiban__banner" role="dialog" aria-modal="true" aria-labelledby="cokibanBannerTitle" tabindex="-1">
                     <div class="cokiban__container">
@@ -10,16 +10,16 @@
                                     <use href="#icon-cokiban-header"></use>
                                 </svg>
                                 <div class="cokiban__header__title" id="cokibanBannerTitle">
-                                    <span data-x-show="showOverview">{{ cokiban.translation.banner.main_headline }}</span>
-                                    <span data-x-show="showDetails">{{ cokiban.translation.banner.details_headline }}</span>
+                                    <span data-cokiban-show="showOverview">{{ cokiban.translation.banner.main_headline }}</span>
+                                    <span data-cokiban-show="showDetails">{{ cokiban.translation.banner.details_headline }}</span>
                                 </div>
-                                <button class="cokiban__header__back cokiban__button cokiban__button--link" title="{{ cokiban.translation.banner.details_back_link_title }}" data-x-bind="bindBackButton">{{ cokiban.translation.banner.details_back_link_text }}</button>
+                                <button class="cokiban__header__back cokiban__button cokiban__button--link" title="{{ cokiban.translation.banner.details_back_link_title }}" data-cokiban-bind="bindBackButton">{{ cokiban.translation.banner.details_back_link_text }}</button>
                             {% endblock %}
                         </div>
-                        <template data-x-if="showOverview">
+                        <template data-cokiban-if="showOverview">
                             <div class="cokiban__body">
                                 {% block banner_body_overview %}
-                                    <p class="cokiban__body__text">{{ cokiban.translation.banner.main_text|insert_tag|raw }}</p>
+                                    <p class="cokiban__body__text">{{ cokiban.translation.banner.main_text|cokiban_html }}</p>
                                     <div class="cokiban__checkboxes">
                                         <div class="cokiban__checkbox cokiban__checkbox--checked">
                                             <input type="checkbox" name="cokibanCookieMandatory" id="cokibanCookieMandatory" checked disabled>
@@ -27,15 +27,15 @@
                                         </div>
                                         {% for groupKey, group in cokiban.groups %}
                                             <div class="cokiban__checkbox">
-                                                <input type="checkbox" name="cokibanCheckbox{{ groupKey|capitalize }}" id="cokibanCheckbox{{ groupKey|capitalize }}" data-x-bind="bindSwitch" data-cokiban-cookie="{{ groupKey }}">
-                                                <label for="cokibanCheckbox{{ groupKey|capitalize }}">{{ cokiban.translation.groups[groupKey].headline }}</label>
+                                                <input type="checkbox" name="cokibanCheckbox{{ groupKey|u.title(false) }}" id="cokibanCheckbox{{ groupKey|u.title(false) }}" data-cokiban-bind="bindSwitch" data-cokiban-cookie="{{ groupKey }}">
+                                                <label for="cokibanCheckbox{{ groupKey|u.title(false) }}">{{ cokiban.translation.groups[groupKey].headline }}</label>
                                             </div>
                                         {% endfor %}
                                     </div>
                                 {% endblock %}
                             </div>
                         </template>
-                        <template data-x-if="showDetails">
+                        <template data-cokiban-if="showDetails">
                             <div class="cokiban__body">
                                 {% block banner_body_details %}
                                     <div class="cokiban__group">
@@ -51,10 +51,10 @@
                                             </p>
                                             <p class="cokiban__group__text">{{ cokiban.translation.groups[groupKey].text }}</p>
                                             <div class="cokiban__switch">
-                                                <input type="checkbox" name="cokibanSwitch{{ groupKey|capitalize }}" id="cokibanSwitch{{ groupKey|capitalize }}" data-x-bind="bindSwitch" data-cokiban-cookie="{{ groupKey }}">
-                                                <label for="cokibanSwitch{{ groupKey|capitalize }}">
+                                                <input type="checkbox" name="cokibanSwitch{{ groupKey|u.title(false) }}" id="cokibanSwitch{{ groupKey|u.title(false) }}" data-cokiban-bind="bindSwitch" data-cokiban-cookie="{{ groupKey }}">
+                                                <label for="cokibanSwitch{{ groupKey|u.title(false) }}">
                                                     <span class="cokiban__invisible">{{ cokiban.translation.groups[groupKey].headline }}</span>
-                                                    <span data-x-bind="bindSwitchLabel" data-cokiban-cookie="{{ groupKey }}"></span>
+                                                    <span data-cokiban-bind="bindSwitchLabel" data-cokiban-cookie="{{ groupKey }}"></span>
                                                 </label>
                                             </div>
                                             {% for cookieKey, cookie in group %}
@@ -62,12 +62,12 @@
                                                     <p class="cokiban__cookie__title">
                                                         <strong>{{ cokiban.translation.cookies[cookieKey].headline }}</strong>
                                                     </p>
-                                                    <p class="cokiban__cookie__title__text">{{ cokiban.translation.cookies[cookieKey].text|insert_tag|raw }}</p>
+                                                    <p class="cokiban__cookie__title__text">{{ cokiban.translation.cookies[cookieKey].text|cokiban_html }}</p>
                                                     <div class="cokiban__switch">
-                                                        <input type="checkbox" name="cokibanSwitch{{ groupKey|capitalize ~ cookieKey|capitalize }}" id="cokibanSwitch{{ groupKey|capitalize ~ cookieKey|capitalize }}" data-x-bind="bindSwitch" data-cokiban-cookie="{{ groupKey ~ cookieKey|capitalize }}">
-                                                        <label for="cokibanSwitch{{ groupKey|capitalize ~ cookieKey|capitalize }}">
+                                                        <input type="checkbox" name="cokibanSwitch{{ groupKey|u.title(false) ~ cookieKey|u.title(false) }}" id="cokibanSwitch{{ groupKey|u.title(false) ~ cookieKey|u.title(false) }}" data-cokiban-bind="bindSwitch" data-cokiban-cookie="{{ groupKey ~ cookieKey|u.title(false) }}">
+                                                        <label for="cokibanSwitch{{ groupKey|u.title(false) ~ cookieKey|u.title(false) }}">
                                                             <span class="cokiban__invisible">{{ cokiban.translation.cookies[cookieKey].headline }}</span>
-                                                            <span data-x-bind="bindSwitchLabel" data-cokiban-cookie="{{ groupKey ~ cookieKey|capitalize }}"></span>
+                                                            <span data-cokiban-bind="bindSwitchLabel" data-cokiban-cookie="{{ groupKey ~ cookieKey|u.title(false) }}"></span>
                                                         </label>
                                                     </div>
                                                 </div>
@@ -79,8 +79,8 @@
                         </template>
                         <div class="cokiban__buttons">
                             {% block banner_buttons %}
-                                <button class="cokiban__button" title="{{ cokiban.translation.banner.save_button_title }}" data-x-bind="bindSaveSettings">{{ cokiban.translation.banner.save_button_text }}</button>
-                                <button class="cokiban__button cokiban__button--accept" title="{{ cokiban.translation.banner.accept_button_title }}" data-x-bind="bindAcceptAll">{{ cokiban.translation.banner.accept_button_text }}</button>
+                                <button class="cokiban__button" title="{{ cokiban.translation.banner.save_button_title }}" data-cokiban-bind="bindSaveSettings">{{ cokiban.translation.banner.save_button_text }}</button>
+                                <button class="cokiban__button cokiban__button--accept" title="{{ cokiban.translation.banner.accept_button_title }}" data-cokiban-bind="bindAcceptAll">{{ cokiban.translation.banner.accept_button_text }}</button>
                             {% endblock %}
                         </div>
                         <div class="cokiban__footer">
@@ -88,15 +88,15 @@
                                 {% if cokiban.translation.banner.footer_links %}
                                     <ul>
                                         {% for link in cokiban.translation.banner.footer_links %}
-                                            <li>{{ link|insert_tag|raw }}</li>
+                                            <li>{{ link|cokiban_html }}</li>
                                         {% endfor %}
-                                        <li data-x-show="showOverview">
-                                            <button class="cokiban__button cokiban__button--link" title="{{ cokiban.translation.banner.details_link_title }}" data-x-bind="bindDetailsButton">{{ cokiban.translation.banner.details_link_text }}</button>
+                                        <li data-cokiban-show="showOverview">
+                                            <button class="cokiban__button cokiban__button--link" title="{{ cokiban.translation.banner.details_link_title }}" data-cokiban-bind="bindDetailsButton">{{ cokiban.translation.banner.details_link_text }}</button>
                                         </li>
                                     </ul>
                                 {% else %}
-                                    {{ cokiban.translation.banner.footer_text }}
-                                    <button class="cokiban__button cokiban__button--link" title="{{ cokiban.translation.banner.details_link_title }}" data-x-bind="bindDetailsButton">{{ cokiban.translation.banner.details_link_text }}</button>
+                                    {{ cokiban.translation.banner.footer_text|cokiban_html }}
+                                    <button class="cokiban__button cokiban__button--link" title="{{ cokiban.translation.banner.details_link_title }}" data-cokiban-bind="bindDetailsButton">{{ cokiban.translation.banner.details_link_text }}</button>
                                 {% endif %}
                             {% endblock %}
                         </div>
@@ -104,7 +104,7 @@
                 </div>
             {% endblock %}
         </template>
-        <template data-x-bind="bindHint">
+        <template data-cokiban-bind="bindHint">
             {% block hint %}
                 <div class="cokiban__wrapper cokiban__hint" role="dialog" aria-modal="true" aria-labelledby="cokibanHintTitle" aria-describedby="cokibanHintText" tabindex="-1">
                     <div class="cokiban__container">
@@ -114,21 +114,21 @@
                                     <use href="#icon-cokiban-header"></use>
                                 </svg>
                                 <div class="cokiban__header__title" id="cokibanHintTitle">
-                                    <span data-x-show="showOverview">{{ cokiban.translation.banner.main_headline }}</span>
-                                    <span data-x-show="showDetails">{{ cokiban.translation.banner.details_headline }}</span>
+                                    <span data-cokiban-show="showOverview">{{ cokiban.translation.banner.main_headline }}</span>
+                                    <span data-cokiban-show="showDetails">{{ cokiban.translation.banner.details_headline }}</span>
                                 </div>
-                                <button class="cokiban__header__back cokiban__button cokiban__button--link" title="{{ cokiban.translation.banner.details_back_link_title }}" data-x-bind="bindBackButton">{{ cokiban.translation.banner.details_back_link_text }}</button>
+                                <button class="cokiban__header__back cokiban__button cokiban__button--link" title="{{ cokiban.translation.banner.details_back_link_title }}" data-cokiban-bind="bindBackButton">{{ cokiban.translation.banner.details_back_link_text }}</button>
                             {% endblock %}
                         </div>
                         <div class="cokiban__body">
                             {% block hint_body %}
-                                <p class="cokiban__body__text" id="cokibanHintText" data-x-bind="bindHintText"></p>
+                                <p class="cokiban__body__text" id="cokibanHintText" data-cokiban-bind="bindHintText"></p>
                             {% endblock %}
                         </div>
                         <div class="cokiban__buttons">
                             {% block hint_buttons %}
-                                <button class="cokiban__button cokiban__button--small" title="{{ cokiban.translation.banner.close_button_title }}" data-x-bind="bindCloseHint">{{ cokiban.translation.banner.close_button_text }}</button>
-                                <button class="cokiban__button cokiban__button--accept" data-x-bind="bindAcceptHint">{{ cokiban.translation.banner.accept_button_text }}</button>
+                                <button class="cokiban__button cokiban__button--small" title="{{ cokiban.translation.banner.close_button_title }}" data-cokiban-bind="bindCloseHint">{{ cokiban.translation.banner.close_button_text }}</button>
+                                <button class="cokiban__button cokiban__button--accept" data-cokiban-bind="bindAcceptHint">{{ cokiban.translation.banner.accept_button_text }}</button>
                             {% endblock %}
                         </div>
                     </div>
