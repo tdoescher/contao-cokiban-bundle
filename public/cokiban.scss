@@ -1,8 +1,9 @@
-#cokiban { all: initial; display: block; box-sizing: border-box; position: fixed; inset: 0; z-index: 999999; color: var(--cokiban-font); font-family: var(--cokiban-font-family, system-ui), sans-serif; line-height: 1.5; background: rgba(#000, 0.5); opacity: 0; visibility: hidden; transition: 0.2s ease all;
+#cokiban { all: initial; box-sizing: border-box; position: fixed; inset: 0; z-index: 999999; color: var(--cokiban-font); font-family: var(--cokiban-font-family, system-ui), sans-serif; line-height: 1.5; background: rgba(#000, 0.5); opacity: 0; visibility: hidden; transition: 0.2s ease all;
   --cokiban-max-width: 600px;
   --cokiban-background: hsl(0, 0%, 100%);
   --cokiban-border: hsl(0, 0%, 85%);
   --cokiban-border-radius: 0.5em;
+  --cokiban-spacing: 0.5em;
   --cokiban-cookie: hsl(0, 0%, 95%);
   --cokiban-font: hsl(0, 0%, 20%);
   --cokiban-font-hover: hsl(0, 0%, 40%);
@@ -16,52 +17,45 @@
   --cokiban-focus: hsl(0, 0%, 20%);
   --cokiban-switch: hsl(0, 0%, 50%);
 
-  :where(:not(svg, svg *)),
-  :where(*)::before,
-  :where(*)::after { all: revert; box-sizing: border-box; }
-  button { font-size: inherit; line-height: inherit; letter-spacing: inherit; }
+  :where(:not(svg, svg *)), :where(*)::before, :where(*)::after { all: revert; box-sizing: border-box; }
   p { margin: 0; }
+  button { font: inherit; }
+  input { position: absolute; opacity: 0; }
   a { color: var(--cokiban-font); }
   a:is(:focus, :hover) { color: var(--cokiban-font-hover); text-decoration: none; }
   :is(a, button):focus-visible,
   .cokiban__checkbox input:focus-visible + label,
   .cokiban__switch input:focus-visible + label { outline: 3px solid var(--cokiban-focus); outline-offset: 2px; border-radius: calc(var(--cokiban-border-radius) * 0.5); }
   .cokiban__invisible { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .cokiban__wrapper { position: fixed; inset: auto 0 0 0; overflow: auto; max-height: 100%; padding: var(--cokiban-border-radius); box-sizing: border-box; opacity: 0; visibility: hidden; pointer-events: none; user-select: none; scale: 0.9; translate: 1em 0; transform-origin: bottom; transition: 0.3s ease all; }
+  .cokiban__wrapper { position: fixed; inset: auto 0 0 0; overflow: auto; max-height: 100%; padding: var(--cokiban-spacing); opacity: 0; visibility: hidden; pointer-events: none; user-select: none; scale: 0.9; translate: 1em 0; transform-origin: bottom; transition: 0.3s ease all; }
   .cokiban__wrapper:focus { outline: none; }
   .cokiban__hint { top: 0; display: grid; place-items: center; }
   .cokiban__container { position: relative; max-width: var(--cokiban-max-width); margin: 0 auto; background: var(--cokiban-background); padding: 1em; border-radius: var(--cokiban-border-radius); box-shadow: 0 0 0.75em rgba(#000, 0.25); }
-  .cokiban__header { display: flex; align-items: center;
-    &__icon { margin-inline-end: 0.75em; fill: var(--cokiban-icon-color); }
-    &__title { font-size: 1.4em; font-weight: 600; text-transform: uppercase; }
-    &__back { margin: 0 0 0 auto; }
-  }
-  .cokiban__body { margin-block: 0.75em;
-    &__title { margin-block-end: 0.5em; }
-    &__text { margin-block-end: 1em; }
-  }
-  .cokiban__checkboxes { display: flex; flex-wrap: wrap; }
+  .cokiban__header { display: flex; align-items: center; }
+  .cokiban__header__icon { margin-inline-end: 0.75em; fill: var(--cokiban-icon-color); }
+  .cokiban__header__title { font-size: 1.4em; font-weight: 600; text-transform: uppercase; }
+  .cokiban__header__back { margin: 0 0 0 auto; }
+  .cokiban__body { margin-block: 0.75em; }
+  .cokiban__body__text { margin-block-end: 1em; }
+  .cokiban__checkboxes { display: flex; flex-wrap: wrap; column-gap: 0.75em; }
   .cokiban__checkbox {
-    input { position: absolute; display: block; opacity: 0; }
     label { position: relative; display: flex; align-items: center; padding: 0.25em 0; cursor: pointer; }
-    label::before { content: ""; display: block; box-sizing: border-box; height: 1.2em; width: 1.2em; margin-right: 0.25em; background: var(--cokiban-background); border: 2px solid var(--cokiban-font); border-radius: calc(var(--cokiban-border-radius) * 0.35); }
+    label::before { content: ""; height: 1.2em; width: 1.2em; margin-right: 0.25em; background: var(--cokiban-background); border: 2px solid var(--cokiban-font); border-radius: calc(var(--cokiban-border-radius) * 0.35); }
     input:checked + label::before { background: var(--cokiban-font); }
-    input:checked + label::after { content: ""; position: absolute; top: 50%; left: 0.42em; box-sizing: border-box; height: 0.7em; width: 0.36em; border: solid var(--cokiban-background); border-width: 0 2px 2px 0; transform: translateY(-60%) rotate(45deg); }
-    &--checked {
-      label { cursor: not-allowed;}
-      label::before { opacity: 0.5; }
-    }
-    &:not(:last-child) { margin-inline-end: 0.75em; }
+    input:checked + label::after { content: ""; position: absolute; top: 50%; left: 0.42em; height: 0.7em; width: 0.36em; border: solid var(--cokiban-background); border-width: 0 2px 2px 0; transform: translateY(-60%) rotate(45deg); }
   }
-  .cokiban__group { position: relative;
-    &__title { margin-block-end: 0.5em; }
-    &__text { margin-block-end: 0.75em; }
-    & + .cokiban__group { padding-block-start: 0.75em; border-top: 1px solid var(--cokiban-border); }
+  .cokiban__checkbox--checked {
+    label { cursor: not-allowed;}
+    label::before { opacity: 0.5; }
   }
+  .cokiban__group { position: relative; }
+  .cokiban__group__title { margin-block-end: 0.5em; }
+  .cokiban__group__text { margin-block-end: 0.75em; }
+  .cokiban__group + .cokiban__group { padding-block-start: 0.75em; border-top: 1px solid var(--cokiban-border); }
+  .cokiban__group + .cokiban__group > .cokiban__group__title { padding-inline-end: 8em; }
   .cokiban__switch { position: absolute; top: 0.75em; right: 0.5em;
-    input { position: absolute; display: block; opacity: 0; }
     label { display: flex; align-items: center; cursor: pointer; }
-    label::after { content: ""; display: block; height: 18px; width: 32px; background-color: var(--cokiban-switch); background-repeat: no-repeat; background-image: radial-gradient(circle, #fff 6.5px, transparent 7px); background-size: 18px 18px; border-radius: 9px; transition: 0.2s ease all; }
+    label::after { content: ""; height: 18px; width: 32px; background-color: var(--cokiban-switch); background-repeat: no-repeat; background-image: radial-gradient(circle, #fff 6.5px, transparent 7px); background-size: 18px 18px; border-radius: 9px; transition: background-color 0.2s, background-position 0.2s; }
     label span { padding-right: 0.5em; color: var(--cokiban-font); font-size: 0.875em; }
     input:checked + label::after { background-color: var(--cokiban-button-accept); background-position: right top; }
   }
@@ -70,16 +64,16 @@
   .cokiban__buttons { display: flex; gap: 0.5em;
     > * { flex: 2; }
   }
-  .cokiban__button { padding: 0.75em 0.25em; color: var(--cokiban-button-font); font-family: inherit; cursor: pointer; background: var(--cokiban-button); border: 0; border-radius: calc(var(--cokiban-border-radius) * 0.5); appearance: none; transition: 0.2s ease all;
+  .cokiban__button { padding: 0.75em 0.25em; color: var(--cokiban-button-font); cursor: pointer; background: var(--cokiban-button); border: 0; border-radius: calc(var(--cokiban-border-radius) * 0.5); appearance: none; transition: background-color 0.2s;
     &:is(:focus, :hover) { background: var(--cokiban-button-hover); }
-    &--link { padding: 0; color: var(--cokiban-font); text-decoration: underline; background: transparent; }
-    &--link:is(:focus, :hover) { text-decoration: none; background: transparent; }
-    &--accept { color: var(--cokiban-button-accept-font); background: var(--cokiban-button-accept); }
-    &--accept:is(:focus, :hover) { color: var(--cokiban-button-accept-font); background: var(--cokiban-button-accept-hover); }
-    &--small { flex: 1; }
   }
+  .cokiban__button--link { padding: 0; color: var(--cokiban-font); text-decoration: underline; background: transparent; }
+  .cokiban__button--link:is(:focus, :hover) { text-decoration: none; background: transparent; }
+  .cokiban__button--accept { color: var(--cokiban-button-accept-font); background: var(--cokiban-button-accept); }
+  .cokiban__button--accept:is(:focus, :hover) { color: var(--cokiban-button-accept-font); background: var(--cokiban-button-accept-hover); }
+  .cokiban__button--small { flex: 1; }
   .cokiban__footer { margin-block-start: 0.75em;
-    ul { display: flex; gap: 0.5em; margin: 0; padding: 0; list-style-type: none; }
+    ul { display: flex; flex-wrap: wrap; gap: 0.5em; margin: 0; padding: 0; list-style-type: none; }
     :is(a, button) { font-size: 0.875em; }
     :is(a, button) + :is(a, button) { margin-inline-start: 0.5em; }
   }

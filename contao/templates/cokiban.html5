@@ -4,7 +4,7 @@
             <div class="cokiban__container">
                 <div class="cokiban__header">
                     <svg class="cokiban__header__icon" height="32" width="32" aria-hidden="true">
-                        <use xlink:href="#icon-cokiban-header"></use>
+                        <use href="#icon-cokiban-header"></use>
                     </svg>
                     <div class="cokiban__header__title" id="cokibanBannerTitle">
                         <span data-x-show="showOverview"><?php echo $this->translation['banner']['main_headline']; ?></span>
@@ -100,7 +100,7 @@
             <div class="cokiban__container">
                 <div class="cokiban__header">
                     <svg class="cokiban__header__icon" height="32" width="32" aria-hidden="true">
-                        <use xlink:href="#icon-cokiban-header"></use>
+                        <use href="#icon-cokiban-header"></use>
                     </svg>
                     <div class="cokiban__header__title" id="cokibanHintTitle">
                         <span data-x-show="showOverview"><?php echo $this->translation['banner']['main_headline']; ?></span>
