@@ -189,7 +189,7 @@ document.addEventListener('alpine:init', () => {
                 this.store.id = config[0];
                 this.store.name = 'cokiban_store_' + config[0];
                 this.store.version = config[1];
-                this.store.days = config[2];
+                this.store.days = Number(config[2]);
                 this.store.active = config[3] === '1';
                 this.store.googleConsentMode = config[4] === '1';
                 this.store.labels.switchTrue = this.$el.dataset.cokibanLabelSwitchTrue;
