@@ -43,8 +43,7 @@ class CokibanInsertTag
             ->set('aria-haspopup', 'dialog')
             ->addClass($insertTag->getParameters()->get(0) ?? '')
             ->setIfExists('title', $button['title'] ?? null)
-            ->set('data-cokiban-data', 'cokibanButton')
-            ->set('data-cokiban-bind', 'bind');
+            ->set('data-cokiban-data', 'cokibanButton');
 
         $html = match ($insertTag->getName()) {
             'cokiban' => '<a' . $attributes . '>' . ($button['text'] ?? '') . '</a>',

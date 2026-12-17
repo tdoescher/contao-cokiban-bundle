@@ -60,6 +60,7 @@ Alpine.prefix('data-x-'); // vor Alpine.start()
 ## 7. Zustimmung
 
 - Ist die Zustimmung nach Ablauf von `days` abgelaufen, bleiben die Inhalte gesperrt, bis der Besucher erneut zustimmt. Bisher wurden sie trotz geöffnetem Banner geladen.
+- Nimmt der Besucher eine Zustimmung zurück, wird die Seite neu geladen (ab 4.0.1). So laufen bereits geladene Scripte nicht weiter.
 - `accept('…')` speichert nur noch den angegebenen Cookie. Unbekannte Namen werden ignoriert.
 - `cookie_consent_update` wird als `{ event: 'cookie_consent_update' }` an den `dataLayer` übergeben. Auslöser im Google Tag Manager prüfen, die auf dieses Ereignis reagieren.
 

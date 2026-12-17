@@ -1,5 +1,5 @@
 {% block cokiban %}
-    <div id="cokiban" data-cokiban-data="cokibanBanner" data-cokiban-bind="bindCokiban" data-cokiban-config="{{ [cokiban.id, cokiban.version, cokiban.days, cokiban.active ? 1 : 0, cokiban.google_consent_mode ? 1 : 0]|join(',') }}" data-cokiban-cookies="{{ cokiban.cookies|join(',') }}" data-cokiban-label-switch-true="{{ cokiban.translation.banner.switch_true }}" data-cokiban-label-switch-false="{{ cokiban.translation.banner.switch_false }}">
+    <div id="cokiban" data-cokiban-data="cokibanBanner" data-cokiban-config="{{ [cokiban.id, cokiban.version, cokiban.days, cokiban.active ? 1 : 0, cokiban.google_consent_mode ? 1 : 0]|join(',') }}" data-cokiban-cookies="{{ cokiban.cookies|join(',') }}" data-cokiban-label-switch-true="{{ cokiban.translation.banner.switch_true }}" data-cokiban-label-switch-false="{{ cokiban.translation.banner.switch_false }}">
         <template data-cokiban-bind="bindBanner">
             {% block banner %}
                 <div class="cokiban__wrapper cokiban__banner" role="dialog" aria-modal="true" aria-labelledby="cokibanBannerTitle" tabindex="-1">

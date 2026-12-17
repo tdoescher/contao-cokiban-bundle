@@ -84,6 +84,7 @@ let store = reactive({
         setTimeout(() => this.updateGoogleConsentMode(), 200);
     },
     saveConfig() {
+        const isRevoked = Object.keys(this.valid).some((cookie) => this.valid[cookie] && !this.cache[cookie]);
         this.date = Date.now();
         this.valid = { ...this.cache };
         try {
@@ -98,6 +99,9 @@ let store = reactive({
         }
         this.closeBanner();
         this.updateGoogleConsentMode();
+
+        // Scripts that are already running can only be stopped by reloading the page
+        if (isRevoked) window.location.reload();
     },
     isExpired(date) {
         return this.days > 0 && date + this.days * 86400000 < Date.now();

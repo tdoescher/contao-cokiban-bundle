@@ -87,7 +87,6 @@ class CokibanRuntime
     {
         $attributes = (new HtmlAttributes())
             ->set('data-cokiban-data', $component)
-            ->set('data-cokiban-bind', 'bind')
             ->set('data-cokiban-cookies', implode(',', $cookies));
 
         return '<template' . $attributes . '>';
